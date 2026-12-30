@@ -1,0 +1,165 @@
+/* ==========================================================================
+   BASE: fuentes, variables, elementos y utilidades.
+   Lo cargan las cinco páginas. Las piezas están en styles.css.
+   ========================================================================== */
+
+/* Fuentes (propias, licencia OFL en /fonts) */
+@font-face {
+    font-family: 'Archivo';
+    src: url(../fonts/archivo-variable.woff2) format('woff2');
+    font-weight: 300 800;
+    font-stretch: 62% 100%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PT Sans';
+    src: url(../fonts/pt-sans-400.woff2) format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PT Sans';
+    src: url(../fonts/pt-sans-700.woff2) format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    /* Fuentes */
+    --fuenteHeading: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+    --fuenteParrafos: 'PT Sans', 'Trebuchet MS', sans-serif;
+
+    /* Colores: salen de las fotos */
+    --carbon: #18181b;       /* portada y pie */
+    --cemento: #d9d9d7;      /* fondo general */
+    --espuma: #fbfaf8;       /* hojas y tarjetas */
+    --primario: #784d3c;     /* tueste, el marrón original */
+    --borra: #3a221a;        /* franja de cursos */
+    --taza: #1c6350;         /* sólo en lo que se toca */
+    --taza-clara: #a8dcc7;   /* lo que se toca, sobre fondo oscuro */
+    --blanco: #ffffff;
+    --texto: #26211f;
+    --texto-suave: #554b46;
+
+    /* Espacios, en múltiplos de 8 px */
+    --e1: 0.8rem;
+    --e2: 1.6rem;
+    --e3: 2.4rem;
+    --e4: 3.2rem;
+    --e6: 4.8rem;
+    --e8: 6.4rem;
+    --e12: 9.6rem;
+
+    --radio: 0.5rem;
+    --sombra: 0 1.4rem 3rem rgb(24 24 27 / 0.16);
+    --llenado: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Alto de la barra de abajo. Desde 960 px la barra va arriba y vale 0 */
+    --barra-abajo: 5.6rem;
+}
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%;
+    /* 1rem = 10px */
+    scroll-padding: var(--e3) 0 calc(var(--barra-abajo) + var(--e3));
+    -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    padding-bottom: calc(var(--barra-abajo) + env(safe-area-inset-bottom));
+    background-color: var(--cemento);
+    color: var(--texto);
+    font-family: var(--fuenteParrafos);
+    font-size: 1.7rem;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-family: var(--fuenteHeading);
+    font-stretch: 74%;
+    font-weight: 750;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+p, ul, dl, dd, figure, fieldset {
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--taza);
+    outline-offset: 3px;
+}
+
+/* Sobre fondos oscuros, el foco usa el verde claro */
+.oscuro {
+    color: var(--blanco);
+}
+
+.oscuro :focus-visible {
+    outline-color: var(--taza-clara);
+}
+
+/* Utilidades */
+.contenedor {
+    width: min(100% - 4rem, 118rem);
+    margin-inline: auto;
+}
+
+.solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.saltar {
+    position: absolute;
+    z-index: 20;
+    top: var(--e1);
+    left: var(--e1);
+    padding: var(--e2) var(--e3);
+    background-color: var(--espuma);
+    color: var(--texto);
+    transform: translateY(-200%);
+}
+
+.saltar:focus {
+    transform: none;
+}
+
+@media (min-width: 960px) {
+    :root {
+        --barra-abajo: 0rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

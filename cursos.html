@@ -1,127 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-AR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BlogdeCafé</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Cursos y talleres | Blog de Café</title>
+    <meta name="description" content="Tres cursos de ejemplo sobre extracción, tueste y recetas de café.">
+    <link rel="canonical" href="https://blog-cafe-sebas.netlify.app/cursos.html">
+    <meta name="theme-color" content="#18181b">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Cursos y talleres | Blog de Café">
+    <meta property="og:description" content="Tres cursos de ejemplo sobre extracción, tueste y recetas de café.">
+    <meta property="og:url" content="https://blog-cafe-sebas.netlify.app/cursos.html">
+    <meta property="og:image" content="https://blog-cafe-sebas.netlify.app/img/banner.jpg">
+    <link rel="icon" href="img/grano.svg" type="image/svg+xml">
+
+    <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/pt-sans-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=PT+Sans:wght@400;700&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
 
-    <header class="header">
+    <header class="header oscuro">
+        <div class="contenedor barra">
+            <a class="logo" href="index.html" aria-label="Blog de Café, inicio">Blog<span class="logo__bold">deCafé</span></a>
 
-        <div class="contenedor">
-            <div class="barra">
-                <a class="logo" href="index.html">
-                    <h1 class="logo__nombre 
-                    no-margin centrar-texto">Blog<span class="logo__bold">deCafé</span></h1>
-                </a>
-
-                <nav class="navegacion">
-                    <a href="nosotros.html" class="navegacion__enlace">Nosotros</a>
-                    <a href="cursos.html" class="navegacion__enlace">Cursos</a>
-                    <a href="contacto.html" class="navegacion__enlace">Contacto</a>
-                </nav>
-
-            </div>
+            <nav class="navegacion" aria-label="Principal">
+                <a href="index.html" class="navegacion__enlace">Blog</a>
+                <a href="cursos.html" class="navegacion__enlace" aria-current="page">Cursos</a>
+                <a href="nosotros.html" class="navegacion__enlace">El proyecto</a>
+                <a href="contacto.html" class="navegacion__enlace">Contacto</a>
+            </nav>
         </div>
-
-        <div class="header__texto">
-            <h2 class="no-margin">Blog de café con consejos y cursos</h2>
-            <p class="no-margin">Aprender de los expertos con las mejores recetas y consejos</p>
+        <div class="contenedor header__texto">
+            <h1 class="header__titulo">Cursos y talleres</h1>
         </div>
     </header>
 
-    <main class="contenedor">
-        <h3 class="centrar-texto">Nuestros Proximos Cursos y Talleres</h3>
-
-        <div class="curso">
+    <main class="contenedor contenido" id="contenido">
+        <div class="curso" id="extraccion">
             <div class="curso__imagen">
                 <img src="img/curso1.jpg" alt="Imagen del curso">
             </div>
 
-            <div class="curso__información">
-                <h4 class="no-margin">Técnicas de Extracción de Café</h4>
+            <div class="curso__informacion">
+                <h2 class="curso__titulo">Técnicas de Extracción de Café</h2>
                 <p class="curso__label">Precio:
                     <span class="curso__info">Gratis</span>
                 </p>
                 <p class="curso__label">Cupo:
                     <span class="curso__info">20</span>
                 </p>
-                <p class="curso__descripción">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis, ducimus
+                <p class="curso__descripcion">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis, ducimus
                     at. Minus commodi quasi dicta quod nesciunt, illum fuga iure voluptates delectus esse earum,
                     officiis officia illo nisi. Ratione, beatae!</p>
-            </div> <!--. curso__información -->
+            </div> <!--. curso__informacion -->
         </div> <!--. curso -->
 
-        <div class="curso">
+        <div class="curso" id="tueste">
             <div class="curso__imagen">
                 <img src="img/curso2.jpg" alt="Imagen del curso">
             </div>
 
-            <div class="curso__información">
-                <h4 class="no-margin">Taller para Tostar y Moler Granos</h4>
+            <div class="curso__informacion">
+                <h2 class="curso__titulo">Taller para Tostar y Moler Granos</h2>
                 <p class="curso__label">Precio:
                     <span class="curso__info">Gratis</span>
                 </p>
                 <p class="curso__label">Cupo:
                     <span class="curso__info">20</span>
                 </p>
-                <p class="curso__descripción">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis, ducimus
+                <p class="curso__descripcion">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis, ducimus
                     at. Minus commodi quasi dicta quod nesciunt, illum fuga iure voluptates delectus esse earum,
                     officiis officia illo nisi. Ratione, beatae!</p>
-            </div> <!--. curso__información -->
+            </div> <!--. curso__informacion -->
         </div> <!--. curso -->
 
-        <div class="curso">
+        <div class="curso" id="recetas">
             <div class="curso__imagen">
                 <img src="img/curso3.jpg" alt="Imagen del curso">
             </div>
 
-            <div class="curso__información">
-                <h4 class="no-margin">4 Recetas de Café para Principiantes</h4>
+            <div class="curso__informacion">
+                <h2 class="curso__titulo">4 Recetas de Café para Principiantes</h2>
                 <p class="curso__label">Precio:
                     <span class="curso__info">Gratis</span>
                 </p>
                 <p class="curso__label">Cupo:
                     <span class="curso__info">20</span>
                 </p>
-                <p class="curso__descripción">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis, ducimus
+                <p class="curso__descripcion">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis, ducimus
                     at. Minus commodi quasi dicta quod nesciunt, illum fuga iure voluptates delectus esse earum,
                     officiis officia illo nisi. Ratione, beatae!</p>
-            </div> <!--. curso__información -->
+            </div> <!--. curso__informacion -->
         </div> <!--. curso -->
-
-
     </main>
 
-    <footer class="footer">
+    <footer class="footer oscuro">
         <div class="contenedor">
-            <div class="barra">
-                <a class="logo" href="index.html">
-                    <h1 class="logo__nombre 
-                    no-margin centrar-texto">Blog<span class="logo__bold">deCafé</span></h1>
-                </a>
-
-                <nav class="navegacion">
-                    <a href="nosotros.html" class="navegacion__enlace">Nosotros</a>
-                    <a href="cursos.html" class="navegacion__enlace">Cursos</a>
-                    <a href="contacto.html" class="navegacion__enlace">Contacto</a>
-                </nav>
-
-            </div>
+            <a class="logo" href="index.html" aria-label="Blog de Café, inicio">Blog<span class="logo__bold">deCafé</span></a>
+            <p class="footer__texto">Proyecto de práctica de maquetación. Las notas, los cursos y el formulario son de ejemplo.</p>
+        </div>
     </footer>
-
-    <script src="js/modernizr.js"></script>
-
 </body>
 
 </html>
