@@ -14,7 +14,17 @@
     position: absolute;
     z-index: 5;
     inset: 0 0 auto;
-    background: linear-gradient(rgb(24 24 27 / 0.85), rgb(24 24 27 / 0));
+    background: none;
+}
+
+/* Sombra detrás de la barra: el menú mantiene 4,5:1 sobre la foto */
+.header--sobre::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -60%;
+    background: linear-gradient(rgb(24 24 27 / 0.88), rgb(24 24 27 / 0.6) 50%, rgb(24 24 27 / 0));
+    pointer-events: none;
 }
 
 .barra {
