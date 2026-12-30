@@ -9,6 +9,14 @@
     background-color: var(--carbon);
 }
 
+/* En la portada la barra va montada sobre la foto */
+.header--sobre {
+    position: absolute;
+    z-index: 5;
+    inset: 0 0 auto;
+    background: linear-gradient(rgb(24 24 27 / 0.85), rgb(24 24 27 / 0));
+}
+
 .barra {
     display: flex;
     align-items: center;
@@ -208,6 +216,293 @@
 .footer__texto {
     max-width: 60ch;
     margin-top: var(--e3);
+}
+
+/** Foto: aparece llenándose de abajo hacia arriba **/
+.foto {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radio);
+    background-color: var(--borra);
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.js .foto::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background-color: var(--borra);
+    transition: transform 0.8s var(--llenado);
+}
+
+.js .foto--llena::after {
+    transform: translateY(-102%);
+}
+
+/** Tramos de la portada **/
+.tramo {
+    padding-block: var(--e8);
+}
+
+.tramo__titulo {
+    font-size: clamp(3.4rem, 2.4rem + 2.6vw, 5.8rem);
+    margin-bottom: var(--e3);
+}
+
+.hoja {
+    padding: var(--e3);
+    border-radius: var(--radio);
+    background-color: var(--espuma);
+    box-shadow: var(--sombra);
+}
+
+.enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 4.4rem;
+    color: var(--taza);
+    font-weight: 700;
+    text-underline-offset: 0.5rem;
+}
+
+/** Tarjeta de nota **/
+.entrada {
+    display: grid;
+    grid-template-columns: 11.6rem 1fr;
+    gap: var(--e2);
+    align-items: center;
+    margin-top: var(--e3);
+}
+
+.entrada .foto {
+    aspect-ratio: 1;
+}
+
+.entrada__titulo {
+    margin-bottom: 0.6rem;
+    font-size: 2.4rem;
+}
+
+.entrada:not(.entrada--grande) p {
+    color: var(--texto-suave);
+    font-size: 1.6rem;
+    line-height: 1.45;
+}
+
+.entrada:not(.entrada--grande) .entrada__estado {
+    margin-top: 0.6rem;
+    font-size: 1.4rem;
+    font-style: italic;
+}
+
+.entrada--grande {
+    display: block;
+    margin-top: 0;
+}
+
+.entrada--grande .foto {
+    aspect-ratio: 4 / 3;
+    margin-inline: -2rem;
+    border-radius: 0;
+}
+
+.entrada--grande .entrada__contenido {
+    position: relative;
+    margin-top: -5.6rem;
+}
+
+.entrada--grande .entrada__titulo {
+    font-size: 3.2rem;
+}
+
+.entrada--grande p {
+    margin-bottom: var(--e3);
+}
+
+/** Franja y ficha de curso **/
+.franja {
+    background-color: var(--borra);
+    overflow: hidden;
+}
+
+.franja__cierre {
+    margin-top: var(--e3);
+}
+
+.cursos {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: var(--e2);
+    padding: 0.4rem 2rem;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2rem;
+    scrollbar-width: none;
+}
+
+.cursos:focus-visible {
+    outline-offset: -3px;
+}
+
+.widget-curso {
+    scroll-snap-align: start;
+}
+
+.widget-curso__enlace {
+    display: block;
+    text-decoration: none;
+}
+
+.widget-curso .foto {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 1.4rem;
+}
+
+.widget-curso__titulo {
+    margin-bottom: 0.6rem;
+    font-size: 2.6rem;
+}
+
+.widget-curso__enlace:focus-visible {
+    outline-offset: -3px;
+}
+
+@media (hover: hover) {
+    .widget-curso__enlace:hover .widget-curso__titulo {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.4rem;
+    }
+}
+
+/** Origen del proyecto **/
+.origen {
+    background-color: var(--espuma);
+}
+
+.origen__grilla {
+    display: grid;
+    gap: var(--e2);
+}
+
+.origen .tramo__titulo {
+    margin: 0;
+}
+
+.origen p {
+    max-width: 62ch;
+}
+
+@media (min-width: 600px) {
+    .blog {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 var(--e3);
+    }
+
+    .blog .tramo__titulo,
+    .entrada--grande {
+        grid-column: 1 / -1;
+    }
+
+    .entrada {
+        grid-template-columns: 1fr;
+        align-content: start;
+        margin-top: var(--e6);
+    }
+
+    .entrada .foto {
+        aspect-ratio: 3 / 2;
+    }
+
+    .entrada--grande {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 0;
+        align-items: end;
+        margin-top: 0;
+    }
+
+    .entrada--grande .foto {
+        grid-area: 1 / 1 / 2 / 10;
+        margin: 0;
+        border-radius: var(--radio);
+    }
+
+    .entrada--grande .entrada__contenido {
+        grid-area: 1 / 7 / 2 / 13;
+        margin: 0 0 -2.8rem;
+    }
+
+    .cursos {
+        grid-auto-columns: 42%;
+    }
+
+    .origen__grilla {
+        grid-template-columns: 1fr 1.25fr;
+        gap: var(--e6);
+    }
+}
+
+@media (min-width: 960px) {
+    .tramo {
+        padding-block: var(--e12);
+    }
+
+    .blog {
+        grid-template-columns: 7fr 4fr;
+        column-gap: var(--e8);
+    }
+
+    .entrada {
+        grid-column: 2;
+        margin-top: var(--e4);
+    }
+
+    .entrada--grande {
+        grid-area: 2 / 1 / 4 / 2;
+        align-self: start;
+        margin-top: 0;
+    }
+
+    .entrada--grande + .entrada {
+        margin-top: 0;
+    }
+
+    .entrada--grande .foto {
+        grid-area: 1 / 1 / 2 / 13;
+        aspect-ratio: 1 / 1.02;
+    }
+
+    .entrada--grande .entrada__contenido {
+        grid-area: 1 / 6 / 2 / 13;
+        margin: 0 -3.2rem var(--e4) 0;
+        padding: var(--e4);
+    }
+
+    .entrada--grande .entrada__titulo {
+        font-size: 4.2rem;
+    }
+
+    .cursos {
+        width: min(100% - 4rem, 118rem);
+        grid-auto-columns: 1fr;
+        gap: var(--e3);
+        margin-inline: auto;
+        padding-inline: 0;
+        overflow: visible;
+    }
+
+    .widget-curso:nth-child(2) {
+        margin-top: 4.4rem;
+    }
 }
 
 /** Interiores: contenido original, a la espera de la etapa 4 **/

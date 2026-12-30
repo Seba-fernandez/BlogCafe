@@ -21,14 +21,17 @@
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/molinillo.css">
+    <script src="js/molinillo.js" defer></script>
+    <script src="js/sitio.js" defer></script>
 </head>
 
 <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
 
-    <header class="header oscuro">
+    <header class="header header--sobre oscuro">
         <div class="contenedor barra">
-            <a class="logo" href="index.html" aria-label="Blog de Café, inicio">Blog<span class="logo__bold">deCafé</span></a>
+            <a class="logo" href="index.html" aria-label="BlogdeCafé, inicio">Blog<span class="logo__bold">deCafé</span></a>
 
             <nav class="navegacion" aria-label="Principal">
                 <a href="index.html" class="navegacion__enlace" aria-current="page">Blog</a>
@@ -40,97 +43,153 @@
     </header>
 
     <main id="contenido">
-        <h1 class="solo-lector">Blog de Café</h1>
-    <div class="contenedor contenido-principal">
-        <div class="blog">
-            <h3>Nuestro Blog</h3>
+        <section class="molinillo oscuro" aria-labelledby="titulo">
+            <div class="molinillo__foto">
+                <img src="img/banner-1600.webp" srcset="img/banner-900.webp 900w, img/banner-1600.webp 1600w" sizes="(min-width: 600px) 1100px, 780px" width="1600" height="797" alt="" fetchpriority="high">
+            </div>
 
-            <article class="entrada">
-                <div class="entrada__imagen">
-                    <picture>
-                        <source loading="lazy" srcset="img/blog1.webp" type="image/webp">
-                        <img loading="lazy" src="img/blog1.jpg" alt="imagen blog">
-                    </picture>
+            <div class="molinillo__disco" aria-hidden="true">
+                <div class="molinillo__aro">
+                    <img src="img/molinillo-aro.svg" width="400" height="400" alt="" draggable="false">
+                    <span class="molinillo__rotulo" style="--n: 0">Gruesa</span>
+                    <span class="molinillo__rotulo" style="--n: 1">Media</span>
+                    <span class="molinillo__rotulo" style="--n: 2">Media fina</span>
+                    <span class="molinillo__rotulo" style="--n: 3">Fina</span>
+                </div>
+                <div class="molinillo__plato"><canvas class="molinillo__cafe"></canvas></div>
+                <div class="molinillo__aguja"></div>
+            </div>
+
+            <div class="molinillo__texto">
+                <h1 class="molinillo__titulo" id="titulo">Girá el molinillo y mirá qué café sale</h1>
+
+                <div class="recetas">
+                    <article class="receta">
+                        <h2 class="receta__cafetera">Prensa francesa</h2>
+                        <dl class="receta__medidas">
+                            <div><dt>Café</dt><dd>35 g</dd></div>
+                            <div><dt>Agua</dt><dd>475 ml</dd></div>
+                            <div><dt>Tiempo</dt><dd>4 min</dd></div>
+                        </dl>
+                        <p class="receta__nota">Dos tazas. El grano se parece a la sal gruesa; si es más fino, pasa el filtro.</p>
+                    </article>
+                    <article class="receta">
+                        <h2 class="receta__cafetera">V60</h2>
+                        <dl class="receta__medidas">
+                            <div><dt>Café</dt><dd>15 g</dd></div>
+                            <div><dt>Agua</dt><dd>255 ml</dd></div>
+                            <div><dt>Tiempo</dt><dd>3 min</dd></div>
+                        </dl>
+                        <p class="receta__nota">Mojá con 30 ml, esperá que deje de burbujear y seguí de a poco.</p>
+                    </article>
+                    <article class="receta">
+                        <h2 class="receta__cafetera">Cafetera moka</h2>
+                        <dl class="receta__medidas">
+                            <div><dt>Café</dt><dd>al ras</dd></div>
+                            <div><dt>Agua</dt><dd>a la válvula</dd></div>
+                            <div><dt>Tiempo</dt><dd>al gorgoteo</dd></div>
+                        </dl>
+                        <p class="receta__nota">Llená el filtro sin apretar. Fuego medio, y apagá apenas gorgotea.</p>
+                    </article>
+                    <article class="receta">
+                        <h2 class="receta__cafetera">Espresso</h2>
+                        <dl class="receta__medidas">
+                            <div><dt>Café</dt><dd>18 g</dd></div>
+                            <div><dt>Agua</dt><dd>36 g en taza</dd></div>
+                            <div><dt>Tiempo</dt><dd>25 a 30 s</dd></div>
+                        </dl>
+                        <p class="receta__nota">Si sale en menos tiempo, molé más fino. Si gotea, molé más grueso.</p>
+                    </article>
                 </div>
 
-                <div class="entrada__contenido">
-                    <h4 class="no-margin">Tipos de granos de café</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed laboriosam pariatur architecto
-                        nostrum mollitia a earum debitis sunt enim? Ducimus doloribus et animi esse natus commodi
-                        temporibus itaque error alias.</p>
-                    <a href="entrada.html" class="boton boton--primario">Leer Entrada</a>
+                <fieldset class="cafeteras">
+                    <legend class="cafeteras__titulo">O elegí la cafetera</legend>
+                    <label class="cafeteras__opcion"><input type="radio" name="cafetera" value="0" checked>Prensa francesa<span class="solo-lector">, molienda gruesa</span></label>
+                    <label class="cafeteras__opcion"><input type="radio" name="cafetera" value="1">V60<span class="solo-lector">, molienda media</span></label>
+                    <label class="cafeteras__opcion"><input type="radio" name="cafetera" value="2">Cafetera moka<span class="solo-lector">, molienda media fina</span></label>
+                    <label class="cafeteras__opcion"><input type="radio" name="cafetera" value="3">Espresso<span class="solo-lector">, molienda fina</span></label>
+                </fieldset>
+                <p class="molinillo__aviso solo-lector" role="status"></p>
+            </div>
+        </section>
+
+        <section class="tramo contenedor blog">
+            <h2 class="tramo__titulo">Del blog</h2>
+
+            <article class="entrada entrada--grande">
+                <div class="foto"><img src="img/blog1-640.webp" srcset="img/blog1-640.webp 640w, img/blog1-1100.webp 1100w" sizes="(min-width: 960px) 680px, (min-width: 600px) 70vw, 100vw" width="1100" height="756" loading="lazy" alt="Portafiltro lleno de café recién molido, con granos alrededor"></div>
+                <div class="entrada__contenido hoja">
+                    <h3 class="entrada__titulo">Tipos de granos de café</h3>
+                    <p>Arábica, robusta y por qué conviene mirar la fecha de tostado antes que el envase.</p>
+                    <a href="entrada.html" class="boton boton--primario">Leer la nota</a>
                 </div>
             </article>
 
             <article class="entrada">
-                <div class="entrada__imagen">
-                    <picture>
-                        <source loading="lazy" srcset="img/blog2.webp" type="image/webp">
-                        <img loading="lazy" src="img/blog2.jpg" alt="imagen blog">
-                    </picture>
-                </div>
-
+                <div class="foto"><img src="img/blog2-480.webp" srcset="img/blog2-480.webp 480w, img/blog2-800.webp 800w" sizes="(min-width: 960px) 360px, (min-width: 600px) 45vw, 116px" width="800" height="550" loading="lazy" alt="Taza de café negro junto a un cupcake y unos anteojos"></div>
                 <div class="entrada__contenido">
-                    <h4 class="no-margin">3 Deliciosas Recetas de Café</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed laboriosam pariatur architecto
-                        nostrum mollitia a earum debitis sunt enim? Ducimus doloribus et animi esse natus commodi
-                        temporibus itaque error alias.</p>
-                    <a href="entrada.html" class="boton boton--primario">Leer Entrada</a>
+                    <h3 class="entrada__titulo">3 recetas de café para la merienda</h3>
+                    <p>Con lo que ya tenés en la cocina.</p>
+                    <p class="entrada__estado">Título de ejemplo, sin nota</p>
                 </div>
             </article>
 
             <article class="entrada">
-                <div class="entrada__imagen">
-                    <picture>
-                        <source loading="lazy" srcset="img/blog3.webp" type="image/webp">
-                        <img loading="lazy" src="img/blog3.jpg" alt="imagen blog">
-                    </picture>
-                </div>
-
+                <div class="foto"><img src="img/blog3-480.webp" srcset="img/blog3-480.webp 480w, img/blog3-800.webp 800w" sizes="(min-width: 960px) 360px, (min-width: 600px) 45vw, 116px" width="800" height="550" loading="lazy" alt="Taza clara sobre arpillera, rodeada de granos tostados"></div>
                 <div class="entrada__contenido">
-                    <h4 class="no-margin">Beneficios del Café</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed laboriosam pariatur architecto
-                        nostrum mollitia a earum debitis sunt enim? Ducimus doloribus et animi esse natus commodi
-                        temporibus itaque error alias.</p>
-                    <a href="entrada.html" class="boton boton--primario">Leer Entrada</a>
+                    <h3 class="entrada__titulo">Beneficios del café</h3>
+                    <p>Qué se sabe de la cafeína y qué es puro mito.</p>
+                    <p class="entrada__estado">Título de ejemplo, sin nota</p>
                 </div>
             </article>
+        </section>
 
-        </div>
-        <aside class="sidebar">
-            <h3>Nuestros Cursos y Talleres</h3>
-
-            <ul class="cursos no-padding">
+        <section class="tramo franja oscuro">
+            <div class="contenedor">
+                <h2 class="tramo__titulo" id="cursos">Cursos y talleres gratis</h2>
+            </div>
+            <ul class="cursos" tabindex="0" aria-labelledby="cursos">
                 <li class="widget-curso">
-                    <h4 class="no-margin">Técnicas de Extracción de Café</h4>
-                    <p class="widget-curso__label">Precio:
-                        <span class="widget-curso__info">Gratis</span>
-                    </p>
-                    <p class="widget-curso__label">Cupo:
-                        <span class="widget-curso__info">20</span>
-                    </p>
-                    <a href="cursos.html" class="boton boton--secundario">Mas Información sobre nuestros cursos</a>
+                    <a class="widget-curso__enlace" href="cursos.html#extraccion">
+                        <div class="foto"><img src="img/curso1-480.webp" srcset="img/curso1-480.webp 480w, img/curso1-800.webp 800w" sizes="(min-width: 1220px) 375px, (min-width: 960px) 31vw, (min-width: 600px) 42vw, 78vw" width="800" height="1000" loading="lazy" alt="Espresso servido junto a una medialuna, sobre una mesa negra"></div>
+                        <h3 class="widget-curso__titulo">Técnicas de extracción de café</h3>
+                        <p>Gratis, 20 lugares</p>
+                    </a>
                 </li>
-
                 <li class="widget-curso">
-                    <h4 class="no-margin">4 Recetas de Café para Principiantes</h4>
-                    <p class="widget-curso__label">Precio:
-                        <span class="widget-curso__info">Gratis</span>
-                    </p>
-                    <p class="widget-curso__label">Cupo:
-                        <span class="widget-curso__info">20</span>
-                    </p>
-                    <a href="cursos.html" class="boton boton--secundario">Mas Información sobre nuestros cursos</a>
+                    <a class="widget-curso__enlace" href="cursos.html#tueste">
+                        <div class="foto"><img src="img/curso2-480.webp" srcset="img/curso2-480.webp 480w, img/curso2-800.webp 800w" sizes="(min-width: 1220px) 375px, (min-width: 960px) 31vw, (min-width: 600px) 42vw, 78vw" width="800" height="1000" loading="lazy" alt="Capuchino con dibujo de hoja en una taza blanca"></div>
+                        <h3 class="widget-curso__titulo">Taller para tostar y moler granos</h3>
+                        <p>Gratis, 20 lugares</p>
+                    </a>
+                </li>
+                <li class="widget-curso">
+                    <a class="widget-curso__enlace" href="cursos.html#recetas">
+                        <div class="foto"><img src="img/curso3-480.webp" srcset="img/curso3-480.webp 480w, img/curso3-800.webp 800w" sizes="(min-width: 1220px) 375px, (min-width: 960px) 31vw, (min-width: 600px) 42vw, 78vw" width="800" height="1000" loading="lazy" alt="Cuatro tazas en fila con distintos cafés; una es verde agua"></div>
+                        <h3 class="widget-curso__titulo">4 recetas de café para principiantes</h3>
+                        <p>Gratis, 20 lugares</p>
+                    </a>
                 </li>
             </ul>
-        </aside>
+            <div class="contenedor franja__cierre">
+                <a href="cursos.html" class="boton boton--secundario">Ver los cursos</a>
+            </div>
+        </section>
 
-    </div>
+        <section class="tramo origen">
+            <div class="contenedor origen__grilla">
+                <h2 class="tramo__titulo">Esto es un ejercicio de maquetación</h2>
+                <div>
+                    <p>Blog de Café empezó en un curso, como práctica para maquetar un sitio de varias páginas. Los cursos y el formulario son de ejemplo. El código se puede leer entero.</p>
+                    <a class="enlace" href="nosotros.html">Cómo se hizo</a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer oscuro">
         <div class="contenedor">
-            <a class="logo" href="index.html" aria-label="Blog de Café, inicio">Blog<span class="logo__bold">deCafé</span></a>
+            <a class="logo" href="index.html" aria-label="BlogdeCafé, inicio">Blog<span class="logo__bold">deCafé</span></a>
             <p class="footer__texto">Proyecto de práctica de maquetación. Las notas, los cursos y el formulario son de ejemplo.</p>
         </div>
     </footer>

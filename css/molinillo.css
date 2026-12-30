@@ -1,0 +1,340 @@
+/* ==========================================================================
+   MOLINILLO: se gira el aro (o se elige con los botones) y cambia la receta.
+   Sin JavaScript funciona igual con los botones; el JS suma el giro con el
+   dedo y el café que se va moliendo.
+
+   --punta  hacia dónde mira la aguja: 180deg abajo, 90deg a la derecha
+   --giro   posición del aro: 0deg gruesa, -45deg media, -90deg, -135deg fina
+   ========================================================================== */
+.molinillo {
+    --punta: 180deg;
+    --giro: 0deg;
+    --disco: min(100vw, 42rem);
+    --caida: clamp(6.4rem, 12svh, 10rem);     /* dónde empieza el disco */
+    --foto: calc(var(--caida) + var(--disco) * 0.4);
+    --ancho-foto: 78rem;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding-bottom: var(--e6);
+    background-color: var(--primario);
+    overflow: hidden;
+}
+
+.molinillo:has([value='1']:checked) { --giro: -45deg; }
+.molinillo:has([value='2']:checked) { --giro: -90deg; }
+.molinillo:has([value='3']:checked) { --giro: -135deg; }
+
+.molinillo__foto {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--foto);
+    background-color: var(--carbon);
+    overflow: hidden;
+}
+
+/* El chorro está al 55 % del ancho de la foto: acá cae justo sobre el disco */
+.molinillo__foto img {
+    position: absolute;
+    top: calc(var(--caida) - var(--ancho-foto) * 0.245);
+    left: calc(50% - var(--ancho-foto) * 0.55);
+    width: var(--ancho-foto);
+    max-width: none;
+    filter: brightness(1.6);
+}
+
+/* El disco */
+.molinillo__disco {
+    position: relative;
+    width: var(--disco);
+    aspect-ratio: 1;
+    margin-top: var(--caida);
+    border-radius: 50%;
+    filter: drop-shadow(0 1.8rem 2.2rem rgb(24 24 27 / 0.45));
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.molinillo--gira .molinillo__disco {
+    cursor: grab;
+}
+
+.molinillo--gira .molinillo__disco--girando {
+    cursor: grabbing;
+}
+
+.molinillo__aro {
+    position: absolute;
+    inset: 0;
+    transform: rotate(calc(var(--punta) + var(--giro)));
+    transition: transform 0.6s var(--llenado);
+}
+
+/* Con JS el giro lo mueve el script, cuadro por cuadro */
+.molinillo--gira .molinillo__aro {
+    transition: none;
+    will-change: transform;
+}
+
+.molinillo__aro img {
+    width: 100%;
+    pointer-events: none;
+}
+
+.molinillo__rotulo {
+    --lugar: calc(var(--n) * 45deg);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: var(--espuma);
+    font: 700 calc(var(--disco) * 0.05)/1 var(--fuenteHeading);
+    font-stretch: 74%;
+    white-space: nowrap;
+    /* sale del centro, va hasta el aro y queda derecho cuando llega a la aguja */
+    transform: translate(-50%, -50%) rotate(var(--lugar)) translateY(calc(var(--disco) * -0.408)) rotate(calc(var(--punta) * -1));
+}
+
+.molinillo__plato {
+    position: absolute;
+    inset: 23%;
+    border-radius: 50%;
+    background: #e9e6e1 url(../img/molienda.webp) center / cover;
+    overflow: hidden;
+}
+
+.molinillo--gira .molinillo__plato {
+    background-image: none;
+}
+
+.molinillo__plato::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0.6rem 1.8rem rgb(24 24 27 / 0.55), inset 0 0 0 2px #a9a9a6;
+}
+
+.molinillo__cafe {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* La aguja no se mueve: señala la molienda elegida y la receta */
+.molinillo__aguja {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--punta));
+    pointer-events: none;
+}
+
+.molinillo__aguja::after {
+    content: '';
+    position: absolute;
+    top: -1.2%;
+    left: 50%;
+    width: 5%;
+    aspect-ratio: 1.15;
+    background-color: var(--taza-clara);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: translateX(-50%);
+}
+
+/* La receta */
+.molinillo__texto {
+    position: relative;
+    width: min(100% - 4rem, 118rem);
+    margin-top: var(--e2);
+}
+
+.molinillo__titulo {
+    font-size: 2.1rem;
+    font-weight: 600;
+}
+
+/* Las cuatro recetas comparten lugar: al cambiar, los botones no se mueven */
+.recetas {
+    display: grid;
+}
+
+.receta {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.molinillo:has([value='0']:checked) .receta:nth-of-type(1),
+.molinillo:has([value='1']:checked) .receta:nth-of-type(2),
+.molinillo:has([value='2']:checked) .receta:nth-of-type(3),
+.molinillo:has([value='3']:checked) .receta:nth-of-type(4) {
+    visibility: visible;
+}
+
+.receta__cafetera {
+    font-size: clamp(4.4rem, 14vw, 6.4rem);
+    line-height: 0.95;
+    margin-top: 0.4rem;
+}
+
+.receta__medidas {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--e2);
+    margin: var(--e2) 0;
+}
+
+.receta__medidas dt {
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.receta__medidas dd {
+    font: 700 2.6rem/1.1 var(--fuenteHeading);
+    font-stretch: 74%;
+}
+
+.receta__nota {
+    max-width: 46ch;
+}
+
+.cafeteras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e1);
+    margin-top: var(--e3);
+    border: 0;
+}
+
+.cafeteras__titulo {
+    padding: 0 0 var(--e1);
+    font-weight: 700;
+}
+
+.cafeteras__opcion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 4.8rem;
+    padding: 0 1.4rem;
+    border-radius: var(--radio);
+    background-color: rgb(24 24 27 / 0.34);
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.cafeteras__opcion input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.cafeteras__opcion:has(:checked) {
+    background-color: var(--taza-clara);
+    color: var(--carbon);
+    font-weight: 700;
+}
+
+.cafeteras__opcion:has(:focus-visible) {
+    outline: 3px solid var(--blanco);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) {
+    .cafeteras__opcion:not(:has(:checked)):hover {
+        background-color: rgb(24 24 27 / 0.6);
+    }
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+    .molinillo {
+        --disco: 56rem;
+        --caida: 15rem;
+        --ancho-foto: max(110rem, 125vw);
+    }
+
+    .molinillo__texto {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        column-gap: var(--e6);
+        margin-top: var(--e3);
+    }
+
+    .molinillo__titulo {
+        grid-column: 1 / -1;
+        font-size: 2.6rem;
+    }
+
+    .recetas {
+        grid-area: 2 / 1;
+    }
+
+    .receta__cafetera {
+        font-size: 5.6rem;
+    }
+
+    .cafeteras {
+        grid-area: 2 / 2;
+        align-self: start;
+        margin-top: var(--e1);
+    }
+}
+
+/* Compu: el disco ocupa la izquierda y la aguja mira a la receta */
+@media (min-width: 960px) {
+    .molinillo {
+        --punta: 90deg;
+        --alto: clamp(72rem, 100svh, 90rem);
+        --disco: min(var(--alto) * 0.96, 62vw);
+        --foto: calc(var(--alto) - 50rem);
+        --eje: calc(var(--disco) * 0.42);
+        display: block;
+        height: var(--alto);
+        padding: 0;
+    }
+
+    .molinillo__disco {
+        position: absolute;
+        top: 54%;
+        left: var(--eje);
+        margin: 0;
+        transform: translate(-50%, -50%);
+    }
+
+    .molinillo__rotulo {
+        font-size: calc(var(--disco) * 0.031);
+    }
+
+    .molinillo__foto img {
+        top: 0;
+        left: auto;
+        right: 0;
+        width: calc(100% - var(--eje));
+        height: 100%;
+        object-fit: cover;
+        object-position: 60% 38%;
+        mask-image: linear-gradient(90deg, transparent, #000 24%);
+    }
+
+    .molinillo__texto {
+        position: absolute;
+        top: calc(var(--foto) + 2.4rem);
+        left: calc(var(--disco) * 0.92 + 4.8rem);
+        display: block;
+        width: min(100vw - var(--disco) * 0.92 - 9.6rem, 50rem);
+        margin: 0;
+    }
+
+    .receta__cafetera {
+        font-size: clamp(5rem, 5.2vw, 7.6rem);
+    }
+
+    .cafeteras {
+        margin-top: var(--e2);
+    }
+}
